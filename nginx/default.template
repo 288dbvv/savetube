@@ -1,0 +1,37 @@
+server {
+    listen 0.0.0.0:80;
+    server_name _;
+
+    location ~ /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+}
+server {
+    listen 0.0.0.0:443 ssl http2;
+    
+    # use the certificates
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    
+    server_name ${DOMAIN};
+    root /var/www/html;
+
+    location ~ /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    if ($http_x_telegram_bot_api_secret_token != "${SECRET_TOKEN}")
+    {
+        return 404;
+    }
+
+    location / {
+        index index.php index.html index.htm;
+    }
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_pass 172.20.0.4:9000;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root/$fastcgi_script_name;
+    }
+}

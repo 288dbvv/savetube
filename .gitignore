@@ -1,0 +1,6 @@
+extra/
+certbot/conf/*
+certbot/www/*
+src/tmp/*
+tdlib/tdlib/db/*
+tdlib/tdlib/files/*
