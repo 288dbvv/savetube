@@ -1,12 +1,21 @@
 <?php
-function ztsRequest(string $req, string $fileName) {
-    $filesInteraction = [
-        "sendDocument", "getPercent", "fetchDone"
-    ];
-    if (in_array($req, $filesInteraction)) {
+
+$allowsTDLib = [
+    "setAuthenticationPhoneNumber",     "getOption",
+    "setAuthenticationEmailAddress",    "setTdlibParameters",
+    "checkAuthenticationCode",          "getClientState",
+    "checkAuthenticationEmailCode",     "loadChats",
+    "checkAuthenticationPassword",      "sendDocument",
+    "logout",                           "getPercent",
+                                        "fetchDone"
+];
+
+function ztsRequest(string $req, ?string $val = Null) {
+    global $allowsTDLib;
+    if (in_array($req, $allowsTDLib)) {
         $client = new TdClient("172.20.0.5", 777);
         $client->connect();
-        $req = $req."|zts|".$fileName;
+        $req = $val ? $req."|zts|".$val : $req;
         $client->send($req);
         $res = $client->read();
         $client->close();
@@ -34,4 +43,5 @@ function ztsSendVideo(&$TG, string $fileName) {
         $TG->sendMessage("ZTS Error!");
     }
 }
+
 ?>
