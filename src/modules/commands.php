@@ -20,7 +20,7 @@ function mgetid(...$args) {
 	$TG->sendMessage($TG->chat_id);
 }
 function misAdmin(...$args) {
-	[$TG, $ADMIN] = $args;
+	[$TG] = $args;
 	$TG->sendMessage("IS ADMIN | ".(isAdmin($TG) ? "YES" : "NO"));
 }
 
