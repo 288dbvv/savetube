@@ -4,10 +4,11 @@ $allowsTDLib = [
     "setAuthenticationPhoneNumber",     "getOption",
     "setAuthenticationEmailAddress",    "setTdlibParameters",
     "checkAuthenticationCode",          "getClientState",
-    "checkAuthenticationEmailCode",     "loadChats",
-    "checkAuthenticationPassword",      "sendDocument",
-    "logout",                           "getPercent",
-                                        "fetchDone"
+    "checkAuthenticationEmailCode",     "getClientZTSChat",
+    "checkAuthenticationPassword",      "loadChats",
+    "sendDocument",                     "getChats",
+    "getPercent",                       "logout",
+    "fetchDone"
 ];
 
 function ztsSecret(string $val) {
