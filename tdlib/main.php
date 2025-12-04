@@ -13,10 +13,10 @@
         ];
         $allowsTDLib = [
             "getOption", "getAuthorizationState", "setTdlibParameters",
-            "loadChats", "close", "logout"
+            "loadChats", "getChats", "close", "logout"
         ];
         $allowsW = [
-            "getClientState"
+            "getClientState", "getClientZTSChat"
         ];
         $data = trim($data);
         if ($data) {
