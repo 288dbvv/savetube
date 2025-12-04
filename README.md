@@ -6,14 +6,12 @@
     git clone https://github.com/288dbvv/Savetube.git
     cd Savetube
 ## Configure
-  First you have to set the parameters of the .env file:
-  
-    EMAIL=YOUR_EMAIL # Used to configure Let's Encrypt certbot
-    DOMAIN=YOUR_DOMAIN # Your docker server address
-    TOKEN=YOUR_TOKEN # Token of your telegram bot. Can be obtained from @BotFather
-    NGINX_CONF=default # Default setting. Don't touch
-    SECRET_TOKEN=YOUR_SECRET_TOKEN # Sets the token for the "X-Telegram-Bot-Api-Secret-Token" header
-    
+  First, you need to copy the [.env](/temps/.env) file to the root of the project using the command:
+
+    cp ./temps/.env ./.env
+
+  And set the parameters as specified in the template.
+
   If you don't know what X-Telegram-Bot-Api-Secret-Token is for, more information can be found here: https://core.telegram.org/bots/api#setwebhook
 
   The second thing you need to do is configure the bot using "Make":
