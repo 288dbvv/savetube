@@ -1,0 +1,23 @@
+{
+	"User" : {
+		"help" : "",
+		"start" : "",
+		"getid" : "",
+		"isAdmin" : ""
+    },
+	"Admin" : {
+		"setAuthenticationPhoneNumber": "",
+		"setAuthenticationEmailAddress": "",
+		"checkAuthenticationCode": "",
+		"checkAuthenticationEmailCode": "",
+		"checkAuthenticationPassword": "",
+		"getOption": "",
+		"setTdlibParameters": "",
+		"getClientState": "",
+		"loadChats": "",
+		"sendDocument": "",
+		"getPercent": "",
+		"fetchDone": "",
+		"logout" : ""
+    }
+}
