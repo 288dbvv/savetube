@@ -8,6 +8,7 @@ include_once "conf.php";
 include_once "modules/exceptions.php";
 include_once "modules/telegram_API.php";
 include_once "modules/youtube_API.php";
+include_once "modules/zts_API.php";
 include_once "modules/commands.php";
 
 $inputData = json_decode(file_get_contents("php://input", true), true);
@@ -16,7 +17,6 @@ if(!is_null($inputData))
 {
 	try {
 		$TG = new Telegram($inputData, $_ENV['TOKEN']);
-		//$TG->sendDocument("BQACAgIAAxkDAAI6nWkfRyNJ4a91RAABeb-lQ1e9meGNVgAC3IgAAoOy-EjeMimggv8oyjYE");
 		if (!is_null($TG->text))
 		{
 			if ($TG->text[0] === "/") 

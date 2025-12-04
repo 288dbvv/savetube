@@ -37,6 +37,7 @@ services:
       - ./php/fpm/conf.d:/usr/local/etc/php/conf.d
     environment:
       TOKEN: ${TOKEN}
+      ADMIN: ${ADMIN}
     networks:
       internal:
         ipv4_address: 172.20.0.4

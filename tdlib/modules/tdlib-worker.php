@@ -9,7 +9,6 @@ class TdWorker {
     private Thisismzm\TdlibPhpFfi\TDLib $tdlib;
     private int $defaultClient;
     private array $clients = [];
-    private string $chat_id = '8385388771';
 
     public function __construct(string $libPath) {
         $this->id = uniqid('worker-');
@@ -159,7 +158,7 @@ class TdWorker {
     public function sendDocument(string $fileName): void {
         $this->send([
             "@type"=> "sendMessage",
-            "chat_id"=> $this->chat_id,
+            "chat_id"=> $_ENV["ZTSChat"],
             "input_message_content"=> [
                 "@type"=> "inputMessageDocument",
                 "document" => [

@@ -1,5 +1,6 @@
 <?
 
+function isAdmin(&$TG){ return $TG->chat_id ==  $_ENV['ADMIN']; }
 function cget(...$args) {
 	[$TG, $YT] = $args;
 	$TG->editToResolutionTable($YT);
@@ -17,6 +18,10 @@ function mstart(...$args) {
 function mgetid(...$args) {
 	[$TG] = $args;
 	$TG->sendMessage($TG->chat_id);
+}
+function misAdmin(...$args) {
+	[$TG, $ADMIN] = $args;
+	$TG->sendMessage("IS ADMIN | ".(isAdmin($TG) ? "YES" : "NO"));
 }
 
 ?>
