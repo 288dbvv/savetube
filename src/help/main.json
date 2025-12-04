@@ -17,9 +17,6 @@
 		"getClientZTSChat": "",
 		"loadChats": "",
 		"getChats": "",
-		"sendDocument": "",
-		"getPercent": "",
-		"fetchDone": "",
 		"logout" : ""
     }
 }
