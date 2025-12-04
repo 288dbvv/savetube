@@ -23,7 +23,8 @@ class TdWorker {
     private function createClient() {
         $id = ($this->tdlib->td_create_client_id)();
         $this->clients[$id] = [
-            "state" => "waitGetOption"
+            "state" => "waitGetOption",
+            "ztsChat" => "waitChatsList"
         ];
         return $id;
     }
@@ -35,7 +36,15 @@ class TdWorker {
             )
             {
                 $this->clients[$data["@client_id"]]["state"] = 
-                $data["authorization_state"]["@type"]; 
+                $data["authorization_state"]["@type"];
+            }
+            if (
+                $data["@type"] === "updateUser" &&
+                $data["user"]["usernames"]["active_usernames"][0] == $_ENV["ZTSChat"]
+            )
+            {
+                $this->clients[$data["@client_id"]]["ztsChat"] = 
+                $data["user"]["id"]; 
             }
         }
     }
@@ -46,6 +55,9 @@ class TdWorker {
 
     public function WgetClientState() {
         return $this->clients[$this->defaultClient]["state"];
+    }
+    public function WgetClientZTSChat() {
+        return $this->clients[$this->defaultClient]["ztsChat"];
     }
 
     //=====================================================================================
@@ -143,6 +155,15 @@ class TdWorker {
         $this->send([
             "@type" => "checkAuthenticationPassword",
             "password" => $password
+        ]);
+    }
+
+    public function getChats(): void {
+        $this->send([
+            "@type"=> "getChats",
+            "offset_order" => "0",
+            "offset_chat_id"=> "0",
+            "limit"=> "10"
         ]);
     }
 
