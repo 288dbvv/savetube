@@ -111,6 +111,42 @@ class TdWorker {
         ]);
     }
 
+    public function setAuthenticationPhoneNumber(string $phone_number): void {
+        $this->send([
+            "@type" => "setAuthenticationPhoneNumber",
+            "phone_number" => $phone_number,
+            "settings" => Null
+        ]);
+    }
+    
+    public function setAuthenticationEmailAddress(string $email_address): void {
+        $this->send([
+            "@type" => "setAuthenticationEmailAddress",
+            "email_address" => $email_address
+        ]);
+    }
+
+    public function checkAuthenticationCode(string $code): void {
+        $this->send([
+            "@type" => "checkAuthenticationCode",
+            "code" => $code
+        ]);
+    }
+
+    public function checkAuthenticationEmailCode(string $code): void {
+        $this->send([
+            "@type" => "checkAuthenticationEmailCode",
+            "code" => $code
+        ]);
+    }
+
+    public function checkAuthenticationPassword(string $password): void {
+        $this->send([
+            "@type" => "checkAuthenticationPassword",
+            "password" => $password
+        ]);
+    }
+
     public function loadChats(): void {
         $this->send([
             "@type"=> "loadChats",
@@ -134,9 +170,21 @@ class TdWorker {
         ]);
     }
 
+    public function logout(): void {
+        $this->send([
+            "@type" => "logOut"
+        ]);
+    }
+
     public function close(): void {
         $this->send([
             "@type" => "close"
+        ]);
+    }
+
+    public function destroy(): void {
+        $this->send([
+            "@type" => "destroy"
         ]);
     }
 }

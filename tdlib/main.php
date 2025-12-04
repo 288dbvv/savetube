@@ -4,9 +4,16 @@
     include_once "modules/tdlib-server.php";
 
     function main(&$obj, $client, $data) {
+        $allowsLogin = [
+            "setAuthenticationPhoneNumber", 
+            "setAuthenticationEmailAddress",
+            "checkAuthenticationCode",
+            "checkAuthenticationEmailCode",
+            "checkAuthenticationPassword"
+        ];
         $allowsTDLib = [
             "getOption", "getAuthorizationState", "setTdlibParameters",
-            "loadChats", "close"
+            "loadChats", "close", "logout"
         ];
         $allowsW = [
             "getClientState"
@@ -15,6 +22,15 @@
         if ($data) {
             $data = explode("|zts|", $data);
             $haveParams = count($data) > 1;
+            if (in_array($data[0], $allowsLogin) && $haveParams){
+                //  0:  method 1: value
+                //
+                echo "Получено: {$data[0]}  {$data[1]}\n";
+                $func = $data[0];
+                $obj->workers[0]->$func($data[1]);
+                $obj->send($client, "{$data[0]}\n");
+                return;
+            }
             if ($data[0] === "sendDocument" && $haveParams){
                 //  0:  method 1: fileName
                 //

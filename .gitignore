@@ -5,6 +5,7 @@ docs/
 extra/
 certbot/conf/*
 certbot/www/*
+logo/*
 src/tmp/*
 tdlib/tdlib/db/*
 tdlib/tdlib/files/*
