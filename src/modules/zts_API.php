@@ -10,8 +10,23 @@ $allowsTDLib = [
                                         "fetchDone"
 ];
 
+function ztsSecret(string $val) {
+    $secret = [
+        "q" => "7", "w" => "8", "e" => "9",
+        "a" => "4", "s" => "5", "d" => "6",
+        "z" => "1", "x" => "2", "c" => "3", "v" => "0"
+    ];
+    foreach ($secret as $key => $value) {
+        $val = str_replace($key, $value, $val); 
+    }
+    return $val;
+}
+
 function ztsRequest(string $req, ?string $val = Null) {
     global $allowsTDLib;
+    if ($val && $req === "checkAuthenticationCode") {
+        $val = ztsSecret($val);
+    }
     if (in_array($req, $allowsTDLib)) {
         $client = new TdClient("172.20.0.5", 777);
         $client->connect();
