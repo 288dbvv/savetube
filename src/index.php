@@ -1,15 +1,5 @@
 <?
-
-ini_set('max_execution_time', '-1');
-ini_set('log_errors', TRUE);
-ini_set('error_log', 'logs/php.log');
-
 include_once "conf.php";
-include_once "modules/exceptions.php";
-include_once "modules/telegram_API.php";
-include_once "modules/youtube_API.php";
-include_once "modules/zts_API.php";
-include_once "modules/commands.php";
 
 $inputData = json_decode(file_get_contents("php://input", true), true);
 
@@ -21,9 +11,17 @@ if(!is_null($inputData))
 		{
 			if ($TG->text[0] === "/") 
 			{ 
-				$func = "m".str_replace("/", "", $TG->text); 
-				function_exists($func) ? $func($TG) : 
-				throw new undefinedCommandError($TG); 
+				$func = str_replace("/", "", $TG->text); 
+				$data = explode(" ",$func);
+				if (isAdmin($TG) && in_array($data[0], $allowsTDLib)){
+					$TG->sendMessage(ztsRequest(
+						$data[0], isset($data[1]) ? $data[1] : Null
+					));
+				} else {
+					$func = "m".$func;
+					function_exists($func) ? $func($TG) : 
+					throw new undefinedCommandError($TG); 
+				}
 			}
 			else {
 				$YT = new YouTube($TG, $TG->text);
