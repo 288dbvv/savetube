@@ -16,7 +16,8 @@
             "loadChats", "getChats", "close", "logout"
         ];
         $allowsW = [
-            "getClientState", "getClientZTSChat"
+            "getClientState", "getClientZTSChat", "getClientZTSsearch",
+            "getClientZTSChatFName"
         ];
         $data = trim($data);
         if ($data) {
