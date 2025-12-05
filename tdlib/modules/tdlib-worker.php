@@ -24,7 +24,9 @@ class TdWorker {
         $id = ($this->tdlib->td_create_client_id)();
         $this->clients[$id] = [
             "state" => "waitGetOption",
-            "ztsChat" => "waitChatsList"
+            "ztsSearch" => "search | @".$_ENV["ZTSChat"],
+            "ztsChat" => "waitChatsList",
+            "ztsChatFName" => "First Name | waitChatsList"
         ];
         return $id;
     }
@@ -43,8 +45,11 @@ class TdWorker {
                 $data["user"]["usernames"]["active_usernames"][0] == $_ENV["ZTSChat"]
             )
             {
+                $this->clients[$data["@client_id"]]["ztsSearch"] = "search | Done";
                 $this->clients[$data["@client_id"]]["ztsChat"] = 
                 $data["user"]["id"]; 
+                $this->clients[$data["@client_id"]]["ztsChatFName"] = 
+                "First Name | ".$data["user"]["first_name"];
             }
         }
     }
@@ -56,8 +61,14 @@ class TdWorker {
     public function WgetClientState() {
         return $this->clients[$this->defaultClient]["state"];
     }
+    public function WgetClientZTSsearch() {
+        return $this->clients[$this->defaultClient]["ztsSearch"];
+    }
     public function WgetClientZTSChat() {
         return $this->clients[$this->defaultClient]["ztsChat"];
+    }
+    public function WgetClientZTSChatFName() {
+        return $this->clients[$this->defaultClient]["ztsChatFName"];
     }
 
     //=====================================================================================
