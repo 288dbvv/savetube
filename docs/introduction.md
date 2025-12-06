@@ -10,7 +10,7 @@ The project is currently being refined, as the Telegram bot API has a limit of 5
 
 To overcome this limitation, an experimental feature will be developed, based on the tdlib library, to implement a native Telegram client at the software level.  
 
-2. Regarding tdlib, the task is complex, as PHP wasn't originally designed to handle tasks that are more easily solved through multithreading/asynchrony, and which don't mimic these process-handling methods as implemented in other languages—something I encountered while developing in PHP. Therefore, this point is also part of the project's goals: to demonstrate that using non-standard tools, it is possible to create functionality that would otherwise be difficult or impossible to implement using existing tools.  
+2. Regarding tdlib, the task is complex, as PHP wasn't originally designed to handle tasks that are more easily solved through multithreading/asynchrony, and which don't mimic these process-handling methods as implemented in other languages — something I encountered while developing in PHP. Therefore, this point is also part of the project's goals: to demonstrate that using non-standard tools, it is possible to create functionality that would otherwise be difficult or impossible to implement using existing tools.  
 
 Also from myself:
 > The project initially had no meaning, it was purely the fruit of enthusiasm, but during the development and in the encounter with various levels of problems, it acquired its own philosophy, which I put into it, in the course of solving these problems.  
