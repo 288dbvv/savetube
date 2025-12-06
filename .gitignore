@@ -1,8 +1,8 @@
 # Documentation is writting
-/docs/
+/docs/*
 # Unnecessary folders to commit
 /.env
-/extra/
+/extra/*
 /certbot/conf/*
 /certbot/www/*
 /logo/*
