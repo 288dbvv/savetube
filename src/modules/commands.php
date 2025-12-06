@@ -12,9 +12,9 @@ function cdownload(...$args) {
 	shell_exec("php async/c{$mode}.php '{$j}' >/dev/null &");
 }
 function mstart(...$args) {
-	global $help;
+	global $helper;
 	[$TG] = $args;
-	$TG->sendMessage($help["Start"]);
+	$TG->sendMessage($helper["start"]);
 }
 function mgetid(...$args) {
 	[$TG] = $args;

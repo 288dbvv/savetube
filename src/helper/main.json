@@ -1,5 +1,7 @@
 {
-	"Start" : "Введите ссылку на видео...",
+	"includes" : [
+		"start"
+	],
 	"User" : {
 		"help" : "",
 		"start" : "",

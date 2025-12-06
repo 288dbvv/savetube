@@ -2,8 +2,8 @@
 
 class TGException extends Exception {
     public function __construct(&$obj) {
-        global $hexcept;
-        $obj->sendMessage($hexcept[get_class($this)]);
+        global $helper;
+        $obj->sendMessage($helper["exceptions"][get_class($this)]);
         $this->message = $obj->chat_id." ".(new DateTime())->format('H:i:s.u')." ".$this->message;
         parent::__construct($this->message);
     }

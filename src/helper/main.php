@@ -1,9 +1,9 @@
 <?php
 function mhelp(...$args) {
 	function help(string $tag){
-		global $help;
+		global $helper;
 		$res = "HELP | {$tag} commands\n";
-		foreach ($help[$tag] as $key => $value) {
+		foreach ($helper["help"][$tag] as $key => $value) {
 			$res .= "/{$key} - {$value}\n";
 		}
 		return $res;
@@ -22,8 +22,10 @@ $file = function($file) {
 	return $r;
 };
 
-$help = json_decode($file("help/main.json"), true);
-$hexcept = json_decode($file("help/exception.json"), true);
-
+$helper["help"] = json_decode($file("helper/main.json"), true);
+$helper["exceptions"] = json_decode($file("helper/exception.json"), true);
+foreach ($helper["help"]["includes"] as $value) {
+	$helper[$value] = $file("helper/temps/{$value}.txt");
+}
 unset($file);
 ?>
