@@ -1,11 +1,13 @@
 # Documentation is writting
-docs/
+/docs/
 # Unnecessary folders to commit
 /.env
-extra/
-certbot/conf/*
-certbot/www/*
-logo/*
-src/tmp/*
-tdlib/tdlib/db/*
-tdlib/tdlib/files/*
+/extra/
+/certbot/conf/*
+/certbot/www/*
+/logo/*
+/src/tmp/*
+/tdlib/tdlib/db/*
+/tdlib/tdlib/files/*
+# docs
+!/docs/introduction.md
