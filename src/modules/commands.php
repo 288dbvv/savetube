@@ -12,6 +12,7 @@ function cdownload(...$args) {
 	shell_exec("php async/c{$mode}.php '{$j}' >/dev/null &");
 }
 function mstart(...$args) {
+	global $help;
 	[$TG] = $args;
 	$TG->sendMessage($help["Start"]);
 }
