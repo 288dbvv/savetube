@@ -190,7 +190,7 @@ class TdWorker {
     public function sendDocument(string $fileName): void {
         $this->send([
             "@type"=> "sendMessage",
-            "chat_id"=> $_ENV["ZTSChat"],
+            "chat_id"=> $this->clients[$data["@client_id"]]["ztsChat"],
             "input_message_content"=> [
                 "@type"=> "inputMessageDocument",
                 "document" => [
