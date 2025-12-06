@@ -13,7 +13,7 @@ function cdownload(...$args) {
 }
 function mstart(...$args) {
 	[$TG] = $args;
-	$TG->sendMessage("Введите ссылку на видео...");
+	$TG->sendMessage($help["Start"]);
 }
 function mgetid(...$args) {
 	[$TG] = $args;
