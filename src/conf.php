@@ -12,6 +12,6 @@ include_once "modules/youtube_API.php";
 include_once "modules/tdlib-client.php";
 include_once "modules/zts_API.php";
 include_once "modules/commands.php";
-include_once "help/main.php";
+include_once "helper/main.php";
 
 ?>

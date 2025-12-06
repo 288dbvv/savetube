@@ -15,10 +15,15 @@ function mhelp(...$args) {
 	$TG->sendMessage($res);
 }
 
-$file = "help/main.json";
-$f = fopen($file, "r");
-$r = fread($f, filesize($file));
-$help = json_decode($r, true);
-fclose($f);
-unset($r);
+$file = function($file) {
+	$f = fopen($file, "r");
+	$r = fread($f, filesize($file));
+	fclose($f);
+	return $r;
+};
+
+$help = json_decode($file("help/main.json"), true);
+$hexcept = json_decode($file("help/exception.json"), true);
+
+unset($file);
 ?>

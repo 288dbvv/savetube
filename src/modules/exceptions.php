@@ -2,26 +2,23 @@
 
 class TGException extends Exception {
     public function __construct(&$obj) {
-        $obj->sendMessage($this->message);
-        $this->logs = $obj->chat_id." ".(new DateTime())->format('H:i:s.u')." ".$this->logs;
-        parent::__construct($this->logs);
+        global $hexcept;
+        $obj->sendMessage($hexcept[get_class($this)]);
+        $this->message = $obj->chat_id." ".(new DateTime())->format('H:i:s.u')." ".$this->message;
+        parent::__construct($this->message);
     }
 }
 class playabilityStatusError extends TGException {
-    protected $logs = "YouTube | Playability Status : ERROR";
-    protected $message = "Неверно указан адрес ссылки!";
+    protected $message = "YouTube | Playability Status : ERROR";
 }
 class undefinedCommandError extends TGException {
-    protected $logs = "Index | Undefined telegram bot command";
-    protected $message = "Нету такой команды!";
+    protected $message = "Index | Undefined telegram bot command";
 }
 class undefinedCallbackError extends TGException {
-    protected $logs = "Index | Undefined telegram bot callback";
-    protected $message = "Упс! Произошла ошибка";
+    protected $message = "Index | Undefined telegram bot callback";
 }
 class overflowFileSizeError extends TGException {
-    protected $logs = "Telegram | File size over than 50 MB";
-    protected $message = "Извините, мы не можем отправить файл, размер превышает 50 МБ🤷‍♂️";
+    protected $message = "Telegram | File size over than 50 MB";
     public function __construct(&$obj, &$YT) {
         $obj->deleteMessage($obj->message_id);
         unlink('tmp/'.$YT->out);

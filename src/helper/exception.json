@@ -1,0 +1,15 @@
+{
+    
+    "playabilityStatusError" : 
+    "Неверно указан адрес ссылки!",
+    
+    "undefinedCommandError" : 
+    "Нету такой команды!",
+
+    "undefinedCallbackError" : 
+    "Упс! Произошла ошибка",
+    
+    "overflowFileSizeError" : 
+    "Извините, мы не можем отправить файл, размер превышает 50 МБ🤷‍♂️"
+
+}
