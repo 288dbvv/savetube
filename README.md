@@ -8,8 +8,8 @@ See the full license for details.
 
 Some parts of this project include third-party code or binaries:
 
-- Modified thisismzm/tdlib-php-ffi code (MIT License), located in tdlib/modules/tdlib.php.  
-- tdlib/td binaries (.so) under Boost Software License 1.0.  
+- Modified [thisismzm/tdlib-php-ffi](https://github.com/thisismzm/tdlib-php-ffi) code (MIT License), located in tdlib/modules/tdlib.php.  
+- [tdlib/td](https://github.com/tdlib/td) binaries (.so) under Boost Software License 1.0.  
 
 For full third-party license details, see [THIRD_PARTY_NOTICED](/THIRD_PARTY_NOTICED).
 
