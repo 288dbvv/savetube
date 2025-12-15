@@ -1,0 +1,4 @@
+The Boost Software License - Version 1.0 applies 
+to all files with extension .so in this directory.
+These binaries are built from the source code of 
+the tdlib/td project using the provided Dockerfile.

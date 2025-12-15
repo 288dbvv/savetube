@@ -1,5 +1,26 @@
 <?
+/*
+    Savetube - PHP project
+    Copyright (c) 2025 Bazhanov Volodymyr Volodymyrovych
 
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+    Inspiration: some header structures and API patterns are inspired by
+    tombulled/innertube (https://github.com/tombulled/innertube) and 
+    pytube (https://github.com/pytube/pytube),
+    but all code has been rewritten and adapted for PHP. No original code is copied.
+
+    You should have received a copy of the GNU General Public License
+    along with this program. If not, see <https://www.gnu.org/licenses/>.
+*/
 class YouTube
 {
     private const BASE_URL = "https://www.youtube.com/youtubei/v1/player";

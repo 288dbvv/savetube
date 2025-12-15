@@ -1,0 +1,21 @@
+Savetube - PHP project
+Copyright (c) 2025 Bazhanov Volodymyr Volodymyrovych
+
+Third-party components included in this project:
+
+1. tdlib/td (Boost Software License v1.0)
+   - Binaries (*.so) in lib/
+   - Built from source using Dockerfile
+   - https://github.com/tdlib/td
+
+2. thisismzm/tdlib-php-ffi (MIT License)
+   - Modified version in tdlib/modules/tdlib.php
+   - Original source: https://github.com/thisismzm/tdlib-php-ffi
+   - Modifications: removed class methods, replaced with getter
+
+Inspiration:
+
+Parts of algorithms and request headers inspired by:
+- pytube (Python)
+- tombulled/innertube (Python)
+All code has been fully rewritten for 288dbvv/Savetube.
