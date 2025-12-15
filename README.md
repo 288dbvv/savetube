@@ -15,7 +15,7 @@ For full third-party license details, see [THIRD_PARTY_NOTICED](/THIRD_PARTY_NOT
 
 ### Inspiration
 This project was inspired by:
-- [pytube](https://github.com/pytube/pytube) (Python)
+- [pytube/pytube](https://github.com/pytube/pytube) (Python)
 - [tombulled/innertube](https://github.com/tombulled/innertube) (Python)
 
 ## Install
