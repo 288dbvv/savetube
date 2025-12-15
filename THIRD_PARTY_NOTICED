@@ -16,6 +16,8 @@ Third-party components included in this project:
 Inspiration:
 
 Parts of algorithms and request headers inspired by:
-- pytube (Python)
-- tombulled/innertube (Python)
+1. pytube/pytube (Python)
+   - https://github.com/pytube/pytube
+2. tombulled/innertube (Python)
+   - https://github.com/tombulled/innertube
 All code has been fully rewritten for 288dbvv/Savetube.
