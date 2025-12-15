@@ -1,5 +1,23 @@
 # Savetube
   This bot is developed in php, is designed to download videos from YouTube to the Telegram bot, runs in a Docker container, uses nginx server and is configured using Makefile and .env files.
+  
+## LICENSE AND THIRD-PARTY
+
+This project is licensed under the [GNU General Public License v3.0](/LICENSE).  
+See the full license for details.
+
+Some parts of this project include third-party code or binaries:
+
+- Modified thisismzm/tdlib-php-ffi code (MIT License), located in tdlib/modules/tdlib.php.  
+- tdlib/td binaries (.so) under Boost Software License 1.0.  
+
+For full third-party license details, see [THIRD_PARTY_NOTICED](/THIRD_PARTY_NOTICED).
+
+### Inspiration
+This project was inspired by:
+- pytube (Python)
+- tombulled/innertube (Python)
+
 ## Install
   The following commands perform the installation of the project:
 
